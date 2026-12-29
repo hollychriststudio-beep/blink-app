@@ -3,30 +3,31 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;overflow:hidden}button{border:0;background:none;color:#fff;cursor:pointer}
 #feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
-.vid{height:100dvh;scroll-snap-align:start;position:relative;background:#222}
+.vid{height:100dvh;scroll-snap-align:start;position:relative;background:#1a1a1a}
 .vid video{width:100%;height:100%;object-fit:cover}
-.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 25%,transparent 62%,#000a);pointer-events:none}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 25%,transparent 60%,#000b);pointer-events:none}
 .top{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:16px;text-shadow:0 1px 6px #000}
 .logo{font-size:27px;font-weight:900;font-style:italic;letter-spacing:-1px}.logo b{color:#ffe600;font-style:normal}
 .tabs{display:flex;gap:20px;font-size:17px;font-weight:700}.tabs span{opacity:.75;padding-bottom:6px}.tabs .on{opacity:1;border-bottom:3px solid #fff}
-.acts{position:absolute;right:8px;bottom:82px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:17px}
-.acts button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:700;text-shadow:0 1px 5px #000}
-.ic{font-size:39px;line-height:1;text-shadow:0 2px 8px #0008}.liked .ic{color:#ff2e63}
-.ava{position:relative;margin-bottom:7px}.ava img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.acts{position:absolute;right:8px;bottom:82px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-shadow:0 1px 5px #000}
+.ic{font-size:40px;line-height:1}.ic svg{width:37px;height:37px;fill:#fff;filter:drop-shadow(0 2px 5px #0009)}
+.liked .ic{color:#ff2e63}.saved svg{fill:#ffe600!important}
+.ava{position:relative;margin-bottom:8px}.ava img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;object-fit:cover;display:block}
 .plus{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:#7b2ff7;width:20px;height:20px;border-radius:50%;font-weight:900;display:grid;place-items:center}
-.disc{width:42px;height:42px;border-radius:50%;background:conic-gradient(#111,#444,#111,#444,#111);border:9px solid #181818;display:grid;place-items:center;color:#ffe600;animation:spin 4s linear infinite}
+.disc{width:42px;height:42px;border-radius:50%;background:conic-gradient(#111,#555,#111,#555,#111);border:9px solid #181818;display:grid;place-items:center;color:#ffe600;animation:spin 4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .info{position:absolute;left:13px;right:78px;bottom:78px;z-index:5;text-shadow:0 1px 6px #000}
 .info h3{font-size:18px;margin-bottom:6px}.verif{background:#7b2ff7;border-radius:50%;font-size:11px;padding:2px 5px;vertical-align:2px}
 .info p{font-size:14.5px;line-height:1.4}.tags{font-weight:700}
-.song{margin-top:9px;font-size:13.5px;display:flex;gap:7px;align-items:center}.song span{white-space:nowrap;overflow:hidden}
+.song{margin-top:9px;font-size:13.5px;display:flex;gap:7px;align-items:center}
 .tap{position:absolute;inset:0;z-index:2}
-.heart{position:absolute;z-index:6;font-size:110px;color:#ff2e63;transform:translate(-50%,-50%) scale(0);pointer-events:none;transition:.25s;text-shadow:0 4px 20px #0008}
+.heart{position:absolute;z-index:6;font-size:110px;color:#ff2e63;transform:translate(-50%,-50%) scale(0);pointer-events:none;transition:.25s}
 .prog{position:absolute;left:0;bottom:64px;height:3px;background:#ff2e63;z-index:6;width:0}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:64px;background:#000;border-top:1px solid #ffffff22;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:64px;background:#000;border-top:1px solid #ffffff22;display:flex;justify-content:space-around;align-items:center}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;opacity:.85;width:62px}
 .nav button span{font-size:23px;line-height:1}.nav .on{opacity:1;font-weight:800}
-.create{position:relative;width:46px;height:32px!important;border-radius:9px;background:#7b2ff7;font-size:25px!important;font-weight:900;display:grid;place-items:center;box-shadow:5px 0 0 #ffe600,-5px 0 0 #00e5ff}
+.create{width:46px;height:32px!important;border-radius:9px;background:#7b2ff7;font-size:25px!important;font-weight:900;display:grid;place-items:center;box-shadow:5px 0 0 #ffe600,-5px 0 0 #00e5ff}
 .page{position:fixed;inset:0;z-index:30;background:#05020c;overflow-y:auto;padding:22px 16px 90px;display:none}.page.open{display:block}
 .page h2{font-size:26px;margin-bottom:18px}.close{float:right;font-size:28px}
 input,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1px solid #7b2ff766;background:#170b2e;color:#fff;font-size:16px}
@@ -36,7 +37,7 @@ input,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1p
 .coin{margin:18px 0;padding:18px;border-radius:16px;background:linear-gradient(120deg,#3a2500,#171006);border:1px solid #ffe600;color:#ffe600;font-weight:900}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:16px}.grid div{position:relative}.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .grid small{position:absolute;left:6px;bottom:6px;font-weight:800;text-shadow:0 1px 4px #000}
-.com{display:flex;gap:10px;padding:13px 0}.com img{width:38px;height:38px;border-radius:50%}.com b{font-size:13.5px}.com p{font-size:14.5px;margin-top:2px}
+.com{display:flex;gap:10px;padding:13px 0}.com img{width:38px;height:38px;border-radius:50%;object-fit:cover}.com b{font-size:13.5px}.com p{font-size:14.5px;margin-top:2px}
 .combar{position:fixed;left:0;right:0;bottom:0;background:#0b0616;padding:10px;display:flex;gap:8px}.combar input{margin:0}.combar button{background:#7b2ff7;border-radius:14px;padding:0 18px;font-weight:900}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:99;background:#1d0b3d;border:1px solid #7b2ff7;padding:11px 18px;border-radius:24px;display:none;font-weight:700;white-space:nowrap}
 </style></head><body>
@@ -53,10 +54,9 @@ input,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1p
 <input id="aName" placeholder="Nom d'utilisateur"><input id="aPass" type="password" placeholder="Mot de passe">
 <button class="big" onclick="auth()">Créer mon compte / Se connecter</button><button class="big ghost" onclick="logout()">Se déconnecter</button></section>
 <section class="page" id="profilePage"><button class="close" onclick="closePages()">×</button>
-<div class="phead"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=80">
-<h2 id="pName" style="margin:10px 0 2px">@hollychrist</h2><div style="opacity:.75">Goma, RDC · Créateur Blink</div>
+<div class="phead"><img id="pImg" src=""><h2 id="pName" style="margin:10px 0 2px">@hollychrist</h2><div style="opacity:.75">Goma, RDC · Créateur Blink</div>
 <div class="stats"><div><b>128</b><small>Suivis</small></div><div><b>2,4M</b><small>Abonnés</small></div><div><b>48M</b><small>J'aime</small></div></div></div>
-<div class="coin">Solde Blink Coins : <span id="coins">12450</span><button class="big" onclick="addCoins()">Recharger 1000 coins</button></div>
+<div class="coin">Solde Blink Coins : <span id="coins">12 450</span><button class="big" onclick="addCoins()">Recharger 1 000 coins</button></div>
 <button class="big" onclick="openPage('authPage')">Mon compte</button><button class="big ghost" onclick="openPage('createPage')">Publier une vidéo</button>
 <div class="grid" id="myGrid"></div></section>
 <section class="page" id="createPage"><button class="close" onclick="closePages()">×</button><h2>Publier sur Blink</h2>
@@ -68,32 +68,37 @@ input,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1p
 const $=s=>document.querySelector(s);
 const db={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let user=db.get('blinkUser',null),coins=db.get('blinkCoins',12450);if(coins<100)coins=12450;
-let liked=db.get('blinkLiked',{}),saved=db.get('blinkSaved',{}),comments=db.get('blinkComments',{}),cur=0;
-const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+'M':n>=1e3?Math.round(n/1e3)+'K':n;
+let liked=db.get('blinkLiked2',{}),saved=db.get('blinkSaved2',{}),comments=db.get('blinkComments',{}),cur=0,sound=false;
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+'M':n>=1e4?Math.round(n/1e3)+'K':n.toLocaleString('fr-FR');
 function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-const IMG=['photo-1531123897727-8f129e1688ce','photo-1507003211169-0a1dd7228f2d','photo-1531384441138-2736e62e0919'];
+const U=id=>'https://images.unsplash.com/'+id+'?w=720&q=70';
 let V=[
-{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',u:'@hollychrist',d:'La vibe de Goma est incomparable',t:'#Goma #RDC #Blink #Danse',s:'Afrobeat Mix - DJ Blink',l:128000,c:3204,f:12000,sh:8451},
-{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',u:'@blink.goma',d:'Le lac Kivu comme tu ne l\'as jamais vu',t:'#LacKivu #Virunga #Blink',s:'Son original - blink.goma',l:856000,c:5410,f:23000,sh:9100},
-{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',u:'@createur.rdc',d:'Challenge du jour, à toi de jouer',t:'#Challenge #Danse #RDC',s:'Trend Blink Officiel',l:1200000,c:8930,f:41000,sh:15200}];
+{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:'photo-1531123897727-8f129e1688ce',u:'@hollychrist',d:'La vibe de Goma est incomparable',t:'#Goma #RDC #Blink #Danse',s:'Afrobeat Mix - DJ Blink',l:128000,c:3204,f:12000,sh:8451},
+{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',img:'photo-1507003211169-0a1dd7228f2d',u:'@blink.goma',d:'Le lac Kivu comme tu ne l\'as jamais vu',t:'#LacKivu #Virunga #Blink',s:'Son original - blink.goma',l:856000,c:5410,f:23000,sh:9100},
+{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',img:'photo-1531384441138-2736e62e0919',u:'@createur.rdc',d:'Challenge du jour, à toi de jouer',t:'#Challenge #Danse #RDC',s:'Trend Blink Officiel',l:1200000,c:8930,f:41000,sh:15200}];
+const IC={
+com:'<svg viewBox="0 0 24 24"><path d="M12 2a10 8 0 1 0 4.9 15.1L22 20l-1.6-4.2A10 8 0 0 0 12 2z"/></svg>',
+fav:'<svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg>',
+shr:'<svg viewBox="0 0 24 24"><path d="M13 5.5V3l8 7-8 7v-2.5C7 14.5 4 16 2 20c0-7 3-12 11-14.5z"/></svg>'};
 function render(){let y=$('#feed').scrollTop;$('#feed').innerHTML='';
 V.forEach((x,i)=>{let s=document.createElement('section');s.className='vid';
-s.innerHTML=`<video src="${x.v}" poster="https://images.unsplash.com/${IMG[i%3]}?w=720&q=70" preload="metadata" loop playsinline muted></video><div class="tap"></div><div class="heart">♥</div><div class="prog"></div>
-<div class="acts"><div class="ava"><img src="https://images.unsplash.com/${IMG[i%3]}?w=150&q=70"><span class="plus">+</span></div>
-<button class="like ${liked[i]?'liked':''}"><span class="ic">♥</span><span>${fmt(x.l+(liked[i]?1:0))}</span></button>
-<button class="comBtn"><span class="ic">💬</span><span>${fmt(x.c+(comments[i]?.length||0))}</span></button>
-<button class="fav ${saved[i]?'liked':''}"><span class="ic">🔖</span><span>${fmt(x.f+(saved[i]?1:0))}</span></button>
-<button class="shr"><span class="ic">↗</span><span>${fmt(x.sh)}</span></button>
+s.innerHTML=`<video src="${x.v}" poster="${U(x.img)}" preload="metadata" loop playsinline ${sound?'':'muted'}></video><div class="tap"></div><div class="heart">♥</div><div class="prog"></div>
+<div class="acts"><div class="ava"><img src="${U(x.img)}"><span class="plus">+</span></div>
+<button class="like ${liked[i]?'liked':''}"><span class="ic">${liked[i]?'♥':'♡'}</span><span>${fmt(x.l+(liked[i]?1:0))}</span></button>
+<button class="comBtn"><span class="ic">${IC.com}</span><span>${fmt(x.c+(comments[i]?.length||0))}</span></button>
+<button class="fav ${saved[i]?'saved':''}"><span class="ic">${IC.fav}</span><span>${fmt(x.f+(saved[i]?1:0))}</span></button>
+<button class="shr"><span class="ic">${IC.shr}</span><span>${fmt(x.sh)}</span></button>
 <div class="disc">⚡</div></div>
 <div class="info"><h3>${x.u} <span class="verif">✓</span></h3><p>${x.d} <span class="tags">${x.t}</span></p><div class="song">♪ <span>${x.s}</span></div></div>`;
 $('#feed').appendChild(s);bind(s,x,i)});observe();$('#feed').scrollTop=y}
 function bind(s,x,i){let v=s.querySelector('video'),last=0;
 v.ontimeupdate=()=>{if(v.duration)s.querySelector('.prog').style.width=(v.currentTime/v.duration*100)+'%'};
 s.querySelector('.tap').onclick=e=>{let n=Date.now();
-if(n-last<300){if(!liked[i]){liked[i]=true;db.set('blinkLiked',liked);render()}let h=s.querySelector('.heart');h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>h.style.transform='translate(-50%,-50%) scale(0)',450)}
+if(!sound){sound=true;document.querySelectorAll('video').forEach(a=>a.muted=false);toast('Son activé')}
+if(n-last<300){if(!liked[i]){liked[i]=true;db.set('blinkLiked2',liked);render()}let h=s.querySelector('.heart');h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>h.style.transform='translate(-50%,-50%) scale(0)',450)}
 else v.paused?v.play():v.pause();last=n};
-s.querySelector('.like').onclick=()=>{liked[i]=!liked[i];db.set('blinkLiked',liked);render()};
-s.querySelector('.fav').onclick=()=>{saved[i]=!saved[i];db.set('blinkSaved',saved);render();toast(saved[i]?'Ajouté aux favoris':'Retiré des favoris')};
+s.querySelector('.like').onclick=()=>{liked[i]=!liked[i];db.set('blinkLiked2',liked);render()};
+s.querySelector('.fav').onclick=()=>{saved[i]=!saved[i];db.set('blinkSaved2',saved);render();toast(saved[i]?'Ajouté aux favoris':'Retiré des favoris')};
 s.querySelector('.comBtn').onclick=()=>openCom(i);
 s.querySelector('.shr').onclick=async()=>{navigator.share?navigator.share({title:'Blink',text:x.d,url:location.href}):(await navigator.clipboard.writeText(location.href),toast('Lien copié'))};
 s.querySelector('.ava').onclick=e=>{e.currentTarget.querySelector('.plus').textContent='✓';toast('Abonnement ajouté')}}
@@ -101,19 +106,18 @@ function observe(){let o=new IntersectionObserver(es=>es.forEach(e=>{let v=e.tar
 function closePages(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'))}
 function openPage(id){closePages();$('#'+id).classList.add('open');sync()}
 function go(p,b){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');closePages();if(p=='profile')openPage('profilePage');if(p=='create')openPage('createPage')}
-function sync(){$('#coins').textContent=coins;$('#pName').textContent='@'+(user?.name||'hollychrist');
-$('#myGrid').innerHTML=V.map((x,i)=>`<div><img src="https://images.unsplash.com/${IMG[i%3]}?w=300&q=60"><small>▷ ${fmt(x.l)}</small></div>`).join('')}
+function sync(){$('#coins').textContent=coins.toLocaleString('fr-FR');$('#pName').textContent='@'+(user?.name||'hollychrist');$('#pImg').src=U(V[0].img);
+$('#myGrid').innerHTML=V.map(x=>`<div><img src="${U(x.img)}"><small>▷ ${fmt(x.l)}</small></div>`).join('')}
 function auth(){let n=$('#aName').value.trim(),p=$('#aPass').value;if(!n||p.length<4)return toast('Nom et mot de passe de 4 caractères minimum');
 let users=db.get('blinkUsers',{});if(users[n]&&users[n]!=p)return toast('Mot de passe incorrect');
 users[n]=p;db.set('blinkUsers',users);user={name:n};db.set('blinkUser',user);sync();toast('Bienvenue @'+n);closePages()}
 function logout(){user=null;localStorage.removeItem('blinkUser');sync();toast('Déconnecté')}
-function addCoins(){coins+=1000;db.set('blinkCoins',coins);sync();toast('1000 Blink Coins ajoutés')}
+function addCoins(){coins+=1000;db.set('blinkCoins',coins);sync();toast('1 000 Blink Coins ajoutés')}
 function openCom(i){cur=i;openPage('comPage');let base=[{u:'goma.boy',t:'Goma représente fort'},{u:'amina.rdc',t:'Cette vibe est incroyable'},{u:'kevin.blink',t:'On veut la suite'}];
-let list=base.concat(comments[i]||[]);
-$('#comList').innerHTML=list.map((c,j)=>`<div class="com"><img src="https://images.unsplash.com/${IMG[j%3]}?w=100&q=60"><div><b>@${c.u}</b><p>${c.t}</p></div></div>`).join('')}
+$('#comList').innerHTML=base.concat(comments[i]||[]).map((c,j)=>`<div class="com"><img src="${U(V[j%3].img)}"><div><b>@${c.u}</b><p>${c.t}</p></div></div>`).join('')}
 function sendCom(){let t=$('#comText').value.trim();if(!t)return;comments[cur]=comments[cur]||[];comments[cur].push({u:user?.name||'invite',t});db.set('blinkComments',comments);$('#comText').value='';openCom(cur);render()}
 function publish(){let f=$('#upFile').files[0];if(!f)return toast('Choisis une vidéo');
-V.unshift({v:URL.createObjectURL(f),u:'@'+(user?.name||'hollychrist'),d:$('#upDesc').value||'Nouvelle vidéo Blink',t:'#Blink',s:$('#upSong').value||'Son original',l:0,c:0,f:0,sh:0});
-IMG.unshift(IMG[0]);closePages();render();$('#feed').scrollTop=0;toast('Vidéo publiée')}
+V.unshift({v:URL.createObjectURL(f),img:V[0].img,u:'@'+(user?.name||'hollychrist'),d:$('#upDesc').value||'Nouvelle vidéo Blink',t:'#Blink',s:$('#upSong').value||'Son original',l:0,c:0,f:0,sh:0});
+closePages();render();$('#feed').scrollTop=0;toast('Vidéo publiée')}
 render();sync();
 </script></body></html>
