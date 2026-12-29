@@ -23,7 +23,10 @@ body{background:#000;color:#fff;overflow:hidden}button{border:0;background:none;
 @keyframes spin{to{transform:rotate(360deg)}}
 .info{position:absolute;left:13px;right:78px;bottom:78px;z-index:5;text-shadow:0 1px 6px #000}
 .info h3{font-size:18px;margin-bottom:6px}.verif{background:#7b2ff7;border-radius:50%;font-size:11px;padding:2px 5px}
-.info p{font-size:14.5px;line-height:1.4}.tags{font-weight:700}.song{margin-top:9px;font-size:13.5px;display:flex;gap:6px;align-items:center}.song svg{width:15px;height:15px;fill:#fff}
+.info p{font-size:14.5px;line-height:1.4}.tag{font-weight:800;cursor:pointer}.song{margin-top:9px;font-size:13.5px;display:flex;gap:6px;align-items:center;cursor:pointer}.song svg{width:15px;height:15px;fill:#fff}
+.overlayTxt{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:4;background:#000a;padding:8px 16px;border-radius:12px;font-weight:900;font-size:20px;text-align:center;max-width:85%}
+.overlayCap{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);z-index:4;background:#000c;padding:7px 14px;border-radius:10px;font-weight:700;text-align:center;max-width:88%}
+.overlayStk{position:absolute;right:16%;top:14%;z-index:4;background:#ffe600;color:#000;padding:8px 14px;border-radius:22px;font-weight:900;transform:rotate(8deg)}
 .tap{position:absolute;inset:0;z-index:2}.heart{position:absolute;z-index:6;transform:translate(-50%,-50%) scale(0);pointer-events:none;transition:.25s}.heart svg{width:110px;height:110px;fill:#ff2e63}
 .prog{position:absolute;left:0;bottom:64px;height:3px;background:#ff2e63;z-index:6;width:0}
 .coinFly{position:fixed;z-index:80;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffe600 55%,#b8860b);display:grid;place-items:center;color:#7a5200;font-weight:900;animation:fly 1.6s ease-out forwards;pointer-events:none}
@@ -38,10 +41,23 @@ input[type=text],input[type=password],textarea{width:100%;padding:15px;margin:6p
 input[type=file]{display:none}label{font-weight:800;display:block;margin-top:14px}
 .fileBtn{display:block;text-align:center;padding:16px;border-radius:14px;background:#ffffff14;border:1.5px dashed #7b2ff7;font-weight:800;margin-top:8px;cursor:pointer}
 .big{width:100%;padding:16px;border-radius:14px;background:#7b2ff7;font-weight:900;font-size:16px;margin-top:12px;white-space:nowrap}.ghost{background:#ffffff18}.yellow{background:#ffe600;color:#000}.red{background:#ff2e63}
-#camPrev,#filePrev{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:#170b2e;display:none;margin-top:10px}
 .row{display:flex;gap:8px}.row button{flex:1;font-size:14px;padding:14px 4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{padding:10px 14px;border-radius:22px;background:#ffffff14;border:1px solid #7b2ff766;font-weight:700;font-size:14px}.chip.on{background:#7b2ff7}
+.camWrap{position:relative;border-radius:18px;overflow:hidden;background:#170b2e}
+#camPrev,#filePrev{width:100%;aspect-ratio:3/4;object-fit:cover;display:none}
+.tools{position:absolute;right:10px;top:12px;display:flex;flex-direction:column;gap:14px;z-index:5}
+.tools button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;text-shadow:0 1px 5px #000}
+.tools svg{width:27px;height:27px;fill:#fff;filter:drop-shadow(0 1px 4px #000)}
+.durs{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+.recZone{display:flex;align-items:center;justify-content:center;gap:34px;margin:16px 0 6px}
+.recRing{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff2e63 0deg,#ffffff33 0deg)}
+.recBtn{width:68px;height:68px;border-radius:50%;background:#ff2e63;border:4px solid #fff;transition:.2s}
+.recBtn.recording{width:34px;height:34px;border-radius:9px}
+.sideBtn{font-weight:800;font-size:13px;text-align:center;opacity:.9}
+.panel{display:none;margin-top:10px}.panel.open{display:block}
+.upBar{height:14px;border-radius:8px;background:#ffffff1c;overflow:hidden;margin:18px 0}
+.upBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7b2ff7,#ff2e63);transition:width .2s}
 .phead{text-align:center}.phead img{width:105px;height:105px;border-radius:50%;border:3px solid #7b2ff7;object-fit:cover}
 .stats{display:flex;justify-content:center;gap:34px;margin:18px 0;text-align:center}.stats b{font-size:19px;display:block}.stats small{opacity:.65}
 .coin{margin:18px 0;padding:18px;border-radius:16px;background:linear-gradient(120deg,#3a2500,#171006);border:1px solid #ffe600;color:#ffe600;font-weight:900}
@@ -78,22 +94,49 @@ input[type=file]{display:none}label{font-weight:800;display:block;margin-top:14p
 <button onclick="go('profile',this)"><span id="navAva"></span>Profil</button>
 </nav><div id="toast"></div>
 
-<section class="page" id="createPage"><button class="close" onclick="closePages()">×</button><h2>Créer sur Blink</h2>
-<video id="camPrev" autoplay playsinline muted></video><video id="filePrev" autoplay muted loop playsinline></video>
-<div class="row"><button class="big yellow" id="camBtn" onclick="toggleCam()">Ouvrir la caméra</button>
-<button class="big ghost" id="flipBtn" onclick="flipCam()" style="display:none">Retourner</button>
-<button class="big" id="recBtn" onclick="toggleRec()" style="display:none">Enregistrer</button></div>
-<label>Filtre caméra</label><div class="chips" id="filterChips"></div>
-<label class="fileBtn" for="upFile" id="fileLabel">Choisir une vidéo dans le téléphone</label>
+<section class="page" id="createPage"><button class="close" onclick="closePages()">×</button><h2>Studio Blink</h2>
+<div id="step1">
+<div class="camWrap"><video id="camPrev" autoplay playsinline muted></video><video id="filePrev" autoplay muted loop playsinline></video>
+<div id="ovTxt" class="overlayTxt" style="display:none"></div><div id="ovStk" class="overlayStk" style="display:none"></div>
+<div id="ovCap" class="overlayCap" style="display:none"></div>
+<div class="tools">
+<button onclick="panel('soundPanel')"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13a3.5 3.5 0 1 1-2-3.2V6L11 7.7V18a3.5 3.5 0 1 1-2-3.2z"/></svg>Chanson</button>
+<button onclick="panel('filterPanel')"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z"/></svg>Filtres</button>
+<button onclick="panel('stickerPanel')"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Stickers</button>
+<button onclick="panel('textPanel')"><svg viewBox="0 0 24 24"><path d="M5 4h14v3h-5.5v13h-3V7H5z"/></svg>Texte</button>
+<button onclick="startCaptions()"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm3 9h4v2H7zm6 0h4v2h-4zM7 9h10v2H7z"/></svg>Sous-titres</button>
+</div></div>
+<div class="panel" id="soundPanel"><label>Ajouter une chanson</label><div class="chips" id="soundChips"></div>
+<input type="text" id="upSong" placeholder="Ou écris le nom du son"></div>
+<div class="panel" id="filterPanel"><label>Filtres</label><div class="chips" id="filterChips"></div></div>
+<div class="panel" id="stickerPanel"><label>Stickers Blink</label><div class="chips" id="stickerChips"></div></div>
+<div class="panel" id="textPanel"><label>Texte sur la vidéo</label>
+<input type="text" id="ovText" placeholder="Écris ton texte" oninput="setOvText(this.value)"></div>
+<div class="durs" id="durChips"></div>
+<div class="recZone"><button class="sideBtn" onclick="flipCam()">Retourner</button>
+<div class="recRing" id="recRing"><button class="recBtn" id="recBtn" onclick="toggleRec()"></button></div>
+<label class="sideBtn" for="upFile" style="margin:0">Galerie</label></div>
 <input id="upFile" type="file" accept="video/*" onchange="pickFile(this)">
-<label>Ta légende</label><textarea id="upDesc" rows="3" placeholder="Écris ta légende... #Goma #Blink"></textarea>
-<label>Choisis un son</label><div class="chips" id="soundChips"></div>
-<input type="text" id="upSong" placeholder="Ou écris le nom du son">
-<button class="big" onclick="publish(false)">Publier maintenant</button>
-<button class="big ghost" onclick="publish(true)">Enregistrer en brouillon</button></section>
+<button class="big yellow" id="camBtn" onclick="toggleCam()">Ouvrir la caméra</button>
+<button class="big" onclick="toStep2()">Suivant</button></div>
+
+<div id="step2" style="display:none"><h3 style="margin:10px 0">Ta légende</h3>
+<textarea id="upDesc" rows="4" placeholder="Décris ta vidéo..."></textarea>
+<label>Hashtags</label><div class="chips" id="tagChips"></div>
+<button class="big" onclick="startUpload(false)">Suivant : publier</button>
+<button class="big ghost" onclick="startUpload(true)">Enregistrer en brouillon</button>
+<button class="big ghost" onclick="showStep(1)">Retour</button></div>
+
+<div id="step3" style="display:none;text-align:center;padding-top:60px"><h3>Ta vidéo se télécharge</h3>
+<div class="upBar"><i id="upFill"></i></div><p class="sub" id="upPct">0 pour cent</p></div>
+</section>
+
+<section class="page" id="soundPage"><button class="close" onclick="closePages()">×</button><h2 id="soundName"></h2>
+<p class="sub" id="soundCount"></p><button class="big" onclick="useSound()">Utiliser ce son</button>
+<div class="grid" id="soundGrid"></div></section>
 
 <section class="page" id="livePage"><video id="liveVid" autoplay playsinline muted></video>
-<div class="liveTop"><span class="liveBadge">LIVE</span><b id="liveName"></b><span id="liveViewers">0 spectateur</span>
+<div class="liveTop"><span class="liveBadge">LIVE</span><b id="liveName"></b><span>0 spectateur</span>
 <button class="close" style="margin-left:auto" onclick="stopLive()">×</button></div>
 <div class="liveChat" id="liveChat"></div>
 <div class="bar"><input type="text" id="liveText" placeholder="Écris dans le direct"><button onclick="sendLive()">Envoyer</button></div></section>
@@ -147,27 +190,31 @@ const $=s=>document.querySelector(s);
 const db={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 const clean=n=>n.trim().toLowerCase().replace(/\s+/g,'.').replace(/[^a-z0-9._]/g,'');
 let user=db.get('blinkUser',null);if(user)user.name=clean(user.name);
-let prof=db.get('blinkProf',{display:'Hollychrist officiel',bio:'Artiste de Goma, RDC'});
+let prof=db.get('blinkProf',{display:'Hollychrist officiel',bio:'Créateur sur Blink'});
+if(prof.bio.includes('Goma'))prof.bio='Créateur sur Blink';
+let myAva=db.get('blinkAva',null),coins=db.get('blinkCoins2',350),subs=db.get('blinkSubs',{});
 let myAva=db.get('blinkAva',null),coins=db.get('blinkCoins2',350),subs=db.get('blinkSubs',{});
 let liked=db.get('blinkLikedId',{}),saved=db.get('blinkSavedId',{}),comments=db.get('blinkCommentsId',{});
 let follows=db.get('blinkFollows',{}),gifts=db.get('blinkGiftsId',{}),views=db.get('blinkViewsId',{}),shares=db.get('blinkSharesId',{});
-let cur=null,sound=false,chatWith='',tab=0,ptab='mine',filterCss='',seen=new Set();
+let cur=null,sound=false,chatWith='',tab=0,ptab='mine',filterCss='',seen=new Set(),curSound='',ovSticker='',ovCaption='';
 const fmt=n=>n.toLocaleString('fr-FR');
-function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}
+function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2400)}
 const U=id=>'https://images.unsplash.com/'+id+'?w=720&q=70';
-const AV={'@amina.rdc':'photo-1531123897727-8f129e1688ce','@kevin.blink':'photo-1507003211169-0a1dd7228f2d','@goma.boy':'photo-1531384441138-2736e62e0919'};
+const AV={'@amina.create':'photo-1531123897727-8f129e1688ce','@kevin.blink':'photo-1507003211169-0a1dd7228f2d','@leo.create':'photo-1531384441138-2736e62e0919'};
 let V=[
-{id:'goma1',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',img:AV['@goma.boy'],u:'@goma.boy',d:'Le lac Kivu comme tu ne l\'as jamais vu',t:'#LacKivu #Blink',s:'Son original - goma.boy'},
-{id:'amina1',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:AV['@amina.rdc'],u:'@amina.rdc',d:'La vibe de Goma est incomparable',t:'#Goma #RDC #Blink',s:'Afrobeat Mix - DJ Blink'},
-{id:'kevin1',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',img:AV['@kevin.blink'],u:'@kevin.blink',d:'Challenge du jour, à toi de jouer',t:'#Challenge #RDC',s:'Trend Blink Officiel'}];
+{id:'leo1',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',img:AV['@leo.create'],u:'@leo.create',d:'La nature comme tu ne l\'as jamais vue',t:'#Nature #Blink',s:'Son original - leo.create'},
+{id:'amina1',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:AV['@amina.create'],u:'@amina.create',d:'La vibe est incomparable',t:'#Danse #Blink',s:'Afrobeat Mix - DJ Blink'},
+{id:'kevin1',v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',img:AV['@kevin.blink'],u:'@kevin.blink',d:'Challenge du jour, à toi de jouer',t:'#Challenge #Blink',s:'Trend Blink Officiel'}];
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-10.3-10A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22.3 11C20 15.7 12 21 12 21z"/></svg>';
 const IC={com:'<svg viewBox="0 0 24 24"><path d="M12 2a10 8 0 1 0 4.9 15.1L22 20l-1.6-4.2A10 8 0 0 0 12 2z"/></svg>',fav:'<svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg>',shr:'<svg viewBox="0 0 24 24"><path d="M13 5.5V3l8 7-8 7v-2.5C7 14.5 4 16 2 20c0-7 3-12 11-14.5z"/></svg>',note:'<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13a3.5 3.5 0 1 1-2-3.2V6L11 7.7V18a3.5 3.5 0 1 1-2-3.2z"/></svg>',gift:'<svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3.5 3.5 0 1 0 12 4.6 3.5 3.5 0 1 0 6.2 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1zM12 5a1.8 1.8 0 1 1 1.8-1.8c0 1-1.8 1.8-1.8 1.8zm0 0S10.2 4.2 10.2 3.2A1.8 1.8 0 1 1 12 5zM4 13v8h7v-8zm9 8h7v-8h-7z"/></svg>'};
 const avaOf=x=>x.mine&&myAva?myAva:U(x.img);
 const comCount=id=>(comments[id]||[]).length;
 const myName=()=>user?.name||'hollychrist.officiel';
+const linkTags=t=>t.replace(/#(\w+)/g,'<span class="tag" onclick="searchTag(\'#$1\')">#$1</span>');
+function searchTag(t){openPage('searchPage');$('#q').value=t;doSearch()}
 let idb;const openDB=()=>new Promise(r=>{let q=indexedDB.open('blinkDB',1);q.onupgradeneeded=()=>q.result.createObjectStore('vids',{autoIncrement:true});q.onsuccess=()=>{idb=q.result;r()}});
 async function loadMine(){await openDB();let st=idb.transaction('vids').objectStore('vids'),a=st.getAll(),b=st.getAllKeys();
-a.onsuccess=()=>{b.onsuccess=()=>{a.result.map((m,i)=>({m,k:b.result[i]})).reverse().forEach(o=>V.unshift({id:'mine'+o.k,key:o.k,v:URL.createObjectURL(o.m.blob),img:V[2].img,u:'@'+clean(o.m.u.replace('@','')),d:o.m.d,t:'',s:o.m.s,mine:1,draft:!!o.m.draft}));render();sync()}}}
+a.onsuccess=()=>{b.onsuccess=()=>{a.result.map((m,i)=>({m,k:b.result[i]})).reverse().forEach(o=>V.unshift({id:'mine'+o.k,key:o.k,v:URL.createObjectURL(o.m.blob),img:V[2].img,u:'@'+clean(o.m.u.replace('@','')),d:o.m.d,t:'',s:o.m.s,mine:1,draft:!!o.m.draft,ov:o.m.ov||'',stk:o.m.stk||'',cap:o.m.cap||''}));render();sync()}}}
 function delVid(key){if(!confirm('Supprimer cette vidéo ?'))return;idb.transaction('vids','readwrite').objectStore('vids').delete(key);
 V=V.filter(x=>x.key!==key);render();sync();toast('Vidéo supprimée')}
 function pubDraft(key){let st=idb.transaction('vids','readwrite').objectStore('vids'),g=st.get(key);
@@ -177,7 +224,9 @@ function setTab(t){tab=t;$('#tabSuivis').className=t?'on':'';$('#tabPour').class
 if(t&&!Object.keys(follows).some(k=>follows[k]))toast('Suis des créateurs avec le + sur leur avatar')}
 function render(){let list=shown();$('#feed').innerHTML=list.length?'':'<div style="height:100dvh;display:grid;place-items:center;text-align:center;padding:30px">Personne ici pour le moment.</div>';
 list.forEach(x=>{let s=document.createElement('section');s.className='vid';
-s.innerHTML=`<video class="bgVid" src="${x.v}" muted loop playsinline preload="metadata"></video><video class="main" src="${x.v}" preload="metadata" loop playsinline ${sound?'':'muted'}></video><div class="tap"></div><div class="heart">${HEART}</div><div class="prog"></div>
+s.innerHTML=`<video class="bgVid" src="${x.v}" muted loop playsinline preload="metadata"></video><video class="main" src="${x.v}" preload="metadata" loop playsinline ${sound?'':'muted'}></video>
+${x.ov?`<div class="overlayTxt">${x.ov}</div>`:''}${x.stk?`<div class="overlayStk">${x.stk}</div>`:''}${x.cap?`<div class="overlayCap">${x.cap}</div>`:''}
+<div class="tap"></div><div class="heart">${HEART}</div><div class="prog"></div>
 <div class="acts"><div class="ava"><img src="${avaOf(x)}">${x.mine?'':`<span class="plus">${follows[x.u]?'✓':'+'}</span>`}</div>
 <button class="like ${liked[x.id]?'liked':''}"><span class="ic">${HEART}</span><span>${liked[x.id]?1:0}</span></button>
 <button class="comBtn"><span class="ic">${IC.com}</span><span>${comCount(x.id)}</span></button>
@@ -185,7 +234,8 @@ s.innerHTML=`<video class="bgVid" src="${x.v}" muted loop playsinline preload="m
 <button class="giftBtn2"><span class="ic giftIc">${IC.gift}</span><span>${fmt(gifts[x.id]||0)}</span></button>
 <button class="shr"><span class="ic">${IC.shr}</span><span>${shares[x.id]||0}</span></button>
 <div class="disc"><img src="${avaOf(x)}"></div></div>
-<div class="info"><h3>${x.u} <span class="verif">✓</span></h3><p>${x.d} <span class="tags">${x.t}</span></p><div class="song">${IC.note}${x.s}</div></div>`;
+<div class="info"><h3>${x.u} <span class="verif">✓</span></h3><p>${linkTags(x.d)} ${linkTags(x.t)}</p>
+<div class="song">${IC.note}<span>${x.s}</span></div></div>`;
 $('#feed').appendChild(s);bind(s,x)});observe()}
 function bind(s,x){let v=s.querySelector('.main'),bg=s.querySelector('.bgVid'),last=0;
 v.onloadedmetadata=()=>{if(v.videoWidth>v.videoHeight)v.classList.add('wide')};
@@ -202,17 +252,24 @@ s.querySelector('.like').onclick=()=>{liked[x.id]=!liked[x.id];db.set('blinkLike
 s.querySelector('.fav').onclick=()=>{saved[x.id]=!saved[x.id];db.set('blinkSavedId',saved);render();sync();toast(saved[x.id]?'Ajouté aux favoris':'Retiré des favoris')};
 s.querySelector('.comBtn').onclick=()=>openCom(x.id);
 s.querySelector('.giftBtn2').onclick=()=>openGift(x);
+s.querySelector('.song').onclick=()=>openSound(x.s);
+s.querySelector('.disc').onclick=()=>openSound(x.s);
 s.querySelector('.shr').onclick=async()=>{shares[x.id]=(shares[x.id]||0)+1;db.set('blinkSharesId',shares);
 navigator.share?navigator.share({title:'Blink',text:x.d,url:location.href}):(await navigator.clipboard.writeText(location.href),toast('Lien copié'));render()};
 let av=s.querySelector('.ava');if(av&&!x.mine)av.onclick=()=>{if(follows[x.u]&&!confirm('Ne plus suivre '+x.u+' ?'))return;
 follows[x.u]=!follows[x.u];db.set('blinkFollows',follows);render();sync();toast(follows[x.u]?'Tu suis '+x.u:'Tu ne suis plus '+x.u)}}
+function openSound(name){curSound=name;openPage('soundPage');$('#soundName').textContent=name;
+let l=V.filter(x=>!x.draft&&x.s==name);
+$('#soundCount').textContent=l.length+' vidéo(s) utilisent ce son';
+$('#soundGrid').innerHTML=l.map(x=>`<div onclick="jumpId('${x.id}')"><video src="${x.v}#t=0.5" muted preload="metadata"></video><small>${views[x.id]||0} vues</small></div>`).join('')}
+function useSound(){openPage('createPage');showStep(1);$('#upSong').value=curSound;toast('Son ajouté à ta vidéo')}
 function openGift(x){cur=x.id;
 if(x.mine){$('#giftTitle').textContent='Tes gains sur cette vidéo';
 $('#giftSub').innerHTML='Cadeaux reçus : <b style="color:#ffe600">'+fmt(gifts[x.id]||0)+' coins</b>. Tu ne peux pas t\'envoyer un cadeau à toi-même.';
 $('#giftGrid').innerHTML=''}
 else{$('#giftTitle').textContent='Envoyer un cadeau';
 $('#giftSub').innerHTML='Pour <b>'+x.u+'</b> · Ton solde : <b style="color:#ffe600">'+coins+' coins</b>';
-$('#giftGrid').innerHTML=[[10,'Clin'],[50,'Éclat'],[100,'Lion'],[250,'Étoile'],[500,'Couronne'],[1000,'Roi de Goma']]
+$('#giftGrid').innerHTML=[[10,'Clin'],[50,'Éclat'],[100,'Lion'],[250,'Étoile'],[500,'Couronne'],[1000,'Roi Blink']]
 .map(g=>`<button class="giftBtn" onclick="sendGift(${g[0]})">${g[0]}<small>${g[1]}</small></button>`).join('')}
 openPage('giftPage')}
 function sendGift(amount){if(coins<amount)return toast('Coins insuffisants, recharge ton solde');
@@ -225,9 +282,12 @@ toast('Cadeau de '+amount+' coins envoyé')}
 function observe(){let o=new IntersectionObserver(es=>es.forEach(e=>{let v=e.target.querySelector('.main');e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.65});document.querySelectorAll('.vid').forEach(x=>o.observe(x))}
 function closePages(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'));stopCam()}
 function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'));$('#'+id).classList.add('open');sync();
-if(id=='searchPage'){doSearch();drawDisc()}if(id=='msgPage')showConvs();if(id=='notifPage')drawNotif()}
+if(id=='searchPage'){doSearch();drawDisc()}if(id=='msgPage')showConvs();if(id=='notifPage')drawNotif();if(id=='createPage')showStep(1)}
 function go(p,b){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');closePages();
 if(p=='profile')openPage('profilePage');if(p=='create')openPage('createPage');if(p=='search')openPage('searchPage');if(p=='msg')openPage('msgPage')}
+function panel(id){document.querySelectorAll('.panel').forEach(p=>{if(p.id!=id)p.classList.remove('open')});$('#'+id).classList.toggle('open')}
+function showStep(n){[1,2,3].forEach(i=>$('#step'+i).style.display=i==n?'block':'none')}
+function setOvText(t){let e=$('#ovTxt');e.textContent=t;e.style.display=t?'block':'none'}
 function setAva(inp){let f=inp.files[0];if(!f)return;let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=c.height=300;
 let m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,300,300);
 myAva=c.toDataURL('image/jpeg',.8);db.set('blinkAva',myAva);render();sync();toast('Photo de profil mise à jour')};img.src=URL.createObjectURL(f)}
@@ -250,48 +310,89 @@ ${x.mine?`<button class="del" onclick="delVid(${x.key})">×</button>`:''}
 <small>${views[x.id]||0} vues · ${liked[x.id]?1:0} j'aime · ${comCount(x.id)} com.</small>
 ${x.draft?`<button class="big" style="margin:0;border-radius:0;padding:10px" onclick="pubDraft(${x.key})">Publier</button>`:''}</div>`).join('')
 :'<p style="opacity:.7;padding:14px 2px">Rien ici pour le moment.</p>'}
-const FILTERS=[['Normal',''],['Violet','hue-rotate(35deg) saturate(1.6)'],['Chaud','sepia(.45) saturate(1.4)'],['Noir et blanc','grayscale(1)'],['Froid','hue-rotate(-25deg) saturate(1.2)']];
+const FILTERS=[['Normal',''],['Violet','hue-rotate(35deg) saturate(1.6)'],['Chaud','sepia(.45) saturate(1.4)'],['Froid','hue-rotate(-25deg) saturate(1.2)'],
+['Noir et blanc','grayscale(1)'],['Sépia','sepia(.8)'],['Néon','saturate(2.2) contrast(1.2)'],['Soleil d\'Afrique','sepia(.3) saturate(1.8) brightness(1.1)'],
+['Savane','sepia(.55) hue-rotate(-12deg) saturate(1.5)'],['Océan','hue-rotate(18deg) saturate(1.5) brightness(1.05)'],
+['Cinéma','contrast(1.25) saturate(.85)'],['Éclat','brightness(1.18) saturate(1.35)'],['Nuit','brightness(.85) contrast(1.2) hue-rotate(15deg)']];
 $('#filterChips').innerHTML=FILTERS.map((f,i)=>`<button class="chip ${i==0?'on':''}" onclick="setFilter(this,'${f[1]}')">${f[0]}</button>`).join('');
-function setFilter(b,css){filterCss=css;$('#camPrev').style.filter=css;
+function setFilter(b,css){filterCss=css;$('#camPrev').style.filter=css;$('#filePrev').style.filter=css;
 document.querySelectorAll('#filterChips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on')}
-const SOUNDS=['Afrobeat Mix - DJ Blink','Fally Ipupa - Amore','Son original - Hollychrist','Rumba Goma','Trend Blink Officiel','Amapiano RDC'];
+const SOUNDS=['Afrobeat Mix - DJ Blink','Fally Ipupa - Amore','Rumba Africaine','Amapiano','Coupé-décalé','Bongo Flava','Afro House','Trend Blink Officiel'];
 $('#soundChips').innerHTML=SOUNDS.map(s=>`<button class="chip" onclick="setSound(this,'${s}')">${s}</button>`).join('');
 function setSound(b,s){$('#upSong').value=s;document.querySelectorAll('#soundChips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on')}
-function pickFile(inp){if(!inp.files[0])return;$('#fileLabel').textContent='Vidéo choisie, touche pour changer';
-let p=$('#filePrev');p.src=URL.createObjectURL(inp.files[0]);p.style.display='block'}
-let stream=null,rec=null,chunks=[],recBlob=null,facing='user',drawTimer=null,liveStream=null;
+const STICKERS=['Nouveau','En direct','Blink','Afrique','Musique','Danse','Officiel','Top'];
+$('#stickerChips').innerHTML=STICKERS.map(s=>`<button class="chip" onclick="setSticker(this,'${s}')">${s}</button>`).join('');
+function setSticker(b,s){ovSticker=ovSticker==s?'':s;let e=$('#ovStk');e.textContent=ovSticker;e.style.display=ovSticker?'block':'none';
+document.querySelectorAll('#stickerChips .chip').forEach(c=>c.classList.remove('on'));if(ovSticker)b.classList.add('on')}
+const TAGS=['#Blink','#Afrique','#Musique','#Danse','#Challenge','#Créateur','#PourToi'];
+$('#tagChips').innerHTML=TAGS.map(t=>`<button class="chip" onclick="addTag('${t}')">${t}</button>`).join('');
+function addTag(t){let d=$('#upDesc');if(!d.value.includes(t))d.value=(d.value+' '+t).trim()}
+let maxDur=30;
+$('#durChips').innerHTML=[[15,'15s'],[30,'30s'],[60,'60s'],[180,'3min']].map(d=>`<button class="chip ${d[0]==30?'on':''}" onclick="setDur(this,${d[0]})">${d[1]}</button>`).join('');
+function setDur(b,s){maxDur=s;document.querySelectorAll('#durChips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on')}
+function startCaptions(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)return toast('Sous-titres non disponibles sur ce navigateur');
+let r=new SR();r.lang='fr-FR';r.continuous=true;r.interimResults=true;ovCaption='';
+r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';
+ovCaption=t.trim();let el=$('#ovCap');el.textContent=ovCaption;el.style.display=ovCaption?'block':'none'};
+r.onerror=()=>toast('Micro refusé pour les sous-titres');
+r.start();window._capRec=r;toast('Parle, tes paroles s\'écrivent')}
+function pickFile(inp){if(!inp.files[0])return;$('#camPrev').style.display='none';
+let p=$('#filePrev');p.src=URL.createObjectURL(inp.files[0]);p.style.display='block';p.style.filter=filterCss;toast('Vidéo choisie')}
+let stream=null,rec=null,chunks=[],recBlob=null,facing='user',drawTimer=null,liveStream=null,recStart=0,ringTimer=null;
 async function startCam(){stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true});
-let p=$('#camPrev');p.srcObject=stream;p.style.display='block';p.style.filter=filterCss;
-$('#recBtn').style.display='block';$('#flipBtn').style.display='block';$('#camBtn').textContent='Fermer'}
+$('#filePrev').style.display='none';let p=$('#camPrev');p.srcObject=stream;p.style.display='block';p.style.filter=filterCss;
+$('#camBtn').textContent='Fermer la caméra'}
 async function toggleCam(){if(stream)return stopCam();try{await startCam()}catch(e){toast('Caméra refusée, autorise-la')}}
-async function flipCam(){facing=facing=='user'?'environment':'user';if(stream)stream.getTracks().forEach(t=>t.stop());try{await startCam()}catch(e){toast('Autre caméra introuvable')}}
-function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('#camPrev').style.display='none';$('#recBtn').style.display='none';$('#flipBtn').style.display='none';$('#camBtn').textContent='Ouvrir la caméra'}}
-function toggleRec(){if(rec&&rec.state=='recording'){rec.stop();clearInterval(drawTimer);$('#recBtn').textContent='Enregistrer';return}
+async function flipCam(){if(!stream)return toast('Ouvre d\'abord la caméra');
+facing=facing=='user'?'environment':'user';stream.getTracks().forEach(t=>t.stop());stream=null;
+try{await startCam()}catch(e){toast('Autre caméra introuvable')}}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('#camPrev').style.display='none';$('#camBtn').textContent='Ouvrir la caméra'}
+if(window._capRec){try{window._capRec.stop()}catch(e){}}}
+function toggleRec(){if(rec&&rec.state=='recording'){rec.stop();clearInterval(drawTimer);clearInterval(ringTimer);
+$('#recBtn').classList.remove('recording');$('#recRing').style.background='conic-gradient(#ff2e63 0deg,#ffffff33 0deg)';return}
+if(!stream)return toast('Ouvre d\'abord la caméra');
 let p=$('#camPrev'),c=document.createElement('canvas');c.width=720;c.height=960;let ctx=c.getContext('2d');
-drawTimer=setInterval(()=>{ctx.filter=filterCss||'none';ctx.drawImage(p,0,0,720,960)},33);
+drawTimer=setInterval(()=>{ctx.filter=filterCss||'none';ctx.drawImage(p,0,0,720,960);
+ctx.filter='none';ctx.textAlign='center';
+if($('#ovText').value){ctx.font='bold 44px sans-serif';ctx.fillStyle='#000a';ctx.fillRect(60,120,600,70);
+ctx.fillStyle='#fff';ctx.fillText($('#ovText').value,360,168)}
+if(ovSticker){ctx.font='bold 36px sans-serif';ctx.fillStyle='#ffe600';ctx.fillText(ovSticker,560,110)}
+if(ovCaption){ctx.font='bold 34px sans-serif';ctx.fillStyle='#000c';ctx.fillRect(40,760,640,90);
+ctx.fillStyle='#fff';ctx.fillText(ovCaption.slice(-42),360,815)}},33);
 let out=c.captureStream(30);stream.getAudioTracks().forEach(t=>out.addTrack(t));
 chunks=[];rec=new MediaRecorder(out);rec.ondataavailable=e=>chunks.push(e.data);
-rec.onstop=()=>{recBlob=new Blob(chunks,{type:'video/webm'});toast('Enregistré avec le filtre, écris ta légende')};
-rec.start();$('#recBtn').textContent='Arrêter'}
-async function startLive(){try{liveStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});
+rec.onstop=()=>{recBlob=new Blob(chunks,{type:'video/webm'});toast('Enregistré, touche Suivant')};
+rec.start();recStart=Date.now();$('#recBtn').classList.add('recording');
+ringTimer=setInterval(()=>{let pct=(Date.now()-recStart)/(maxDur*1000);
+$('#recRing').style.background='conic-gradient(#ff2e63 '+(pct*360)+'deg,#ffffff33 '+(pct*360)+'deg)';
+if(pct>=1)toggleRec()},100)}
+function toStep2(){if(!$('#upFile').files[0]&&!recBlob)return toast('Filme avec le bouton rouge ou choisis une vidéo dans la galerie');
+showStep(2)}
+function startUpload(draft){let f=$('#upFile').files[0]||recBlob;if(!f)return toast('Aucune vidéo');
+let desc=$('#upDesc').value.trim();
+if(!draft&&!desc&&!confirm('Publier sans légende ? Les vidéos avec légende marchent mieux.'))return;
+showStep(3);let pct=0;
+let iv=setInterval(()=>{pct=Math.min(100,pct+Math.random()*16);
+$('#upFill').style.width=pct+'%';$('#upPct').textContent=Math.round(pct)+' pour cent';
+if(pct>=100){clearInterval(iv);saveVideo(f,desc,draft)}},220)}
+function saveVideo(f,desc,draft){
+let meta={u:'@'+myName(),d:desc||'Nouvelle vidéo Blink',s:$('#upSong').value.trim()||'Son original - '+myName(),draft,
+ov:$('#ovText').value.trim(),stk:ovSticker,cap:ovCaption};
+let r=idb.transaction('vids','readwrite').objectStore('vids').add({blob:f,...meta});
+r.onsuccess=()=>{V.unshift({id:'mine'+r.result,key:r.result,v:URL.createObjectURL(f),img:V[2].img,...meta,t:'',mine:1});
+recBlob=null;$('#upDesc').value='';setTab(0);closePages();render();sync();$('#feed').scrollTop=0;
+toast(draft?'Brouillon enregistré':'Vidéo publiée')}}async function startLive(){try{liveStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});
 openPage('livePage');$('#liveVid').srcObject=liveStream;$('#liveName').textContent='@'+myName();
 $('#liveChat').innerHTML='<div><b>Blink</b> Ton direct a commencé. Les spectateurs arriveront quand les vrais comptes seront là.</div>'}
 catch(e){toast('Caméra refusée, autorise-la')}}
 function stopLive(){if(liveStream)liveStream.getTracks().forEach(t=>t.stop());liveStream=null;closePages();toast('Direct terminé')}
 function sendLive(){let t=$('#liveText').value.trim();if(!t)return;
 $('#liveChat').innerHTML+=`<div><b>@${myName()}</b> ${t}</div>`;$('#liveText').value=''}
-function publish(draft){let f=$('#upFile').files[0]||recBlob;if(!f)return toast('Filme ou choisis une vidéo');
-let desc=$('#upDesc').value.trim();
-if(!draft&&!desc&&!confirm('Publier sans légende ? Les vidéos avec légende marchent mieux.'))return;
-let meta={u:'@'+myName(),d:desc||'Nouvelle vidéo Blink',s:$('#upSong').value.trim()||'Son original - '+myName(),draft};
-let r=idb.transaction('vids','readwrite').objectStore('vids').add({blob:f,...meta});
-r.onsuccess=()=>{V.unshift({id:'mine'+r.result,key:r.result,v:URL.createObjectURL(f),img:V[2].img,...meta,t:'',mine:1});
-recBlob=null;$('#upDesc').value='';setTab(0);closePages();render();sync();$('#feed').scrollTop=0;
-toast(draft?'Brouillon enregistré':'Vidéo publiée et sauvegardée')}}
 function drawDisc(){let l=V.filter(x=>!x.draft);
 $('#discGrid').innerHTML=l.map(x=>`<div onclick="jumpId('${x.id}')"><video src="${x.v}#t=0.5" muted preload="metadata"></video><small>${views[x.id]||0} vues</small></div>`).join('')}
 function doSearch(){let q=($('#q').value||'').toLowerCase().trim();$('#discGrid').style.display=q?'none':'grid';
-if(!q){$('#searchRes').innerHTML='<label>Tendances</label><div class="chips">'+['#Goma','#RDC','#Blink','#LacKivu','#Challenge'].map(t=>`<button class="chip" onclick="document.getElementById('q').value='${t}';doSearch()">${t}</button>`).join('')+'</div>';return}
+if(!q){$('#searchRes').innerHTML='<label>Tendances</label><div class="chips">'+TAGS.map(t=>`<button class="chip" onclick="document.getElementById('q').value='${t}';doSearch()">${t}</button>`).join('')+'</div>';return}
 let res=V.filter(x=>!x.draft&&(x.u+x.d+x.t).toLowerCase().includes(q));
 let users=[...new Set(res.map(x=>x.u))];
 let cards=users.map(u=>{let x=res.find(v=>v.u==u),isMe=x.mine;
@@ -308,7 +409,7 @@ $('#notifList').innerHTML=people.map(u=>`<div class="com"><img src="${U(AV[u])}"
 +'<p class="sub" style="margin-top:14px">Quand quelqu\'un te suit, ton compteur d\'abonnés monte ici pour de vrai.</p>'}
 function toggleSub(u){subs[u]=!subs[u];db.set('blinkSubs',subs);drawNotif();sync();
 toast(subs[u]?u+' te suit, +1 abonné':u+' ne te suit plus')}
-const CONVS=[{u:'goma.boy'},{u:'amina.rdc'},{u:'kevin.blink'}];
+const CONVS=[{u:'leo.create'},{u:'amina.create'},{u:'kevin.blink'}];
 function showConvs(){$('#chatBox').style.display='none';$('#convList').style.display='block';
 $('#convList').innerHTML=CONVS.map(c=>{let m=db.get('blinkMsgs_'+c.u,[]),last=m[m.length-1];
 return `<div class="com" onclick="openChat('${c.u}')"><img src="${U(AV['@'+c.u])}"><div><b>@${c.u}</b><p>${last?last.t:'Commence la conversation'}</p></div></div>`}).join('')}
@@ -333,4 +434,5 @@ function pinCom(i){comments[cur].forEach(c=>c.pin=false);comments[cur][i].pin=tr
 comments[cur].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0));db.set('blinkCommentsId',comments);openCom(cur)}
 function sendCom(){let t=$('#comText').value.trim();if(!t)return;comments[cur]=comments[cur]||[];
 comments[cur].push({u:myName(),t});db.set('blinkCommentsId',comments);$('#comText').value='';openCom(cur);render();sync()}
-render();sync();loadMine();</script></body></html>
+render();sync();loadMine();
+</script></body></html>
