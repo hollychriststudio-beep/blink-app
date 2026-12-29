@@ -1,160 +1,119 @@
-<!DOCTYPE html><html lang="fr"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Blink</title><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Blink</title>
+<style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#000;color:#fff;overflow:hidden}
-button{border:0;background:none;color:#fff;cursor:pointer}#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
-#feed::-webkit-scrollbar{display:none}
-.vid{height:100dvh;scroll-snap-align:start;position:relative;background:#111}
-.vid video{width:100%;height:100%;object-fit:cover}.top{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(#000a,transparent)}
-.logo{font-size:24px;font-weight:900;font-style:italic}
-.logo b{color:#ffe600}
-.tabs{display:flex;gap:18px;font-weight:700}
-.tabs span{opacity:.65;padding-bottom:5px}
-.tabs .on{opacity:1;border-bottom:3px solid #ffe600}.acts{position:absolute;right:10px;bottom:105px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px}
-.acts button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000}
-.ic{width:52px;height:52px;border-radius:50%;background:#14082acc;border:1px solid #8b3dff;display:grid;place-items:center;font-size:25px}
-.liked .ic{color:#ffe600;border-color:#ffe600}
-.ava{position:relative}
-.ava img{width:54px;height:54px;border-radius:50%;border:2px solid #ffe600;object-fit:cover}
-.plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#ffe600;color:#000;width:20px;height:20px;border-radius:50%;font-weight:900}.info{position:absolute;left:14px;right:82px;bottom:102px;z-index:5;text-shadow:0 1px 5px #000}
-.badge{display:inline-block;background:#ffe600;color:#000;font-weight:800;font-size:12px;padding:4px 9px;border-radius:20px;margin-bottom:8px}
-.info h3{font-size:18px;margin-bottom:5px}
-.info p{font-size:14px;line-height:1.35}
-.tags{color:#c9a7ff;font-weight:700}
-.song{margin-top:8px;background:#ffffff22;backdrop-filter:blur(8px);display:inline-block;padding:7px 11px;border-radius:20px;font-size:13px}
+body{background:#000;color:#fff;overflow:hidden}button{border:0;background:none;color:#fff;cursor:pointer}
+#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
+.vid{height:100dvh;scroll-snap-align:start;position:relative;background:#222}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 25%,transparent 62%,#000a);pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:16px;text-shadow:0 1px 6px #000}
+.logo{font-size:27px;font-weight:900;font-style:italic;letter-spacing:-1px}.logo b{color:#ffe600;font-style:normal}
+.tabs{display:flex;gap:20px;font-size:17px;font-weight:700}.tabs span{opacity:.75;padding-bottom:6px}.tabs .on{opacity:1;border-bottom:3px solid #fff}
+.acts{position:absolute;right:8px;bottom:82px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:17px}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:700;text-shadow:0 1px 5px #000}
+.ic{font-size:39px;line-height:1;text-shadow:0 2px 8px #0008}.liked .ic{color:#ff2e63}
+.ava{position:relative;margin-bottom:7px}.ava img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.plus{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:#7b2ff7;width:20px;height:20px;border-radius:50%;font-weight:900;display:grid;place-items:center}
+.disc{width:42px;height:42px;border-radius:50%;background:conic-gradient(#111,#444,#111,#444,#111);border:9px solid #181818;display:grid;place-items:center;color:#ffe600;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info{position:absolute;left:13px;right:78px;bottom:78px;z-index:5;text-shadow:0 1px 6px #000}
+.info h3{font-size:18px;margin-bottom:6px}.verif{background:#7b2ff7;border-radius:50%;font-size:11px;padding:2px 5px;vertical-align:2px}
+.info p{font-size:14.5px;line-height:1.4}.tags{font-weight:700}
+.song{margin-top:9px;font-size:13.5px;display:flex;gap:7px;align-items:center}.song span{white-space:nowrap;overflow:hidden}
 .tap{position:absolute;inset:0;z-index:2}
-.heart{position:absolute;z-index:6;font-size:110px;color:#ffe600;transform:translate(-50%,-50%) scale(0);pointer-events:none;transition:.25s}
-</style><style>
-.nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;height:68px;border-radius:24px;background:#0d0618e8;border:1px solid #8b3dff66;backdrop-filter:blur(14px);display:flex;justify-content:space-around;align-items:center}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;opacity:.75}
-.nav button span{font-size:22px}
-.nav .on{opacity:1;color:#c9a7ff}
-.create{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:linear-gradient(145deg,#8b3dff,#4b00b8);border:3px solid #ffe600;font-size:30px!important;color:#ffe600;box-shadow:0 0 24px #ffe60088}.page{position:fixed;inset:0;z-index:30;background:#05020c;overflow-y:auto;padding:22px 16px 105px;display:none}
-.page.open{display:block}
-.page h2{font-size:26px;margin-bottom:18px}
-input,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1px solid #8b3dff66;background:#170b2e;color:#fff;font-size:16px}
-.big{width:100%;padding:16px;border-radius:16px;background:linear-gradient(90deg,#8b3dff,#5b16d6);font-weight:900;font-size:16px;margin-top:12px}
-.ghost{background:#ffffff18}
-.close{float:right;font-size:26px}.phead{text-align:center}
-.phead img{width:105px;height:105px;border-radius:50%;border:3px solid #ffe600;object-fit:cover}
-.stats{display:flex;justify-content:center;gap:34px;margin:18px 0;text-align:center}
-.stats b{font-size:19px;display:block}
-.stats small{opacity:.65}
-.coin{margin:18px 0;padding:18px;border-radius:18px;background:linear-gradient(120deg,#3a2500,#171006);border:1px solid #ffe600;color:#ffe600;font-weight:900}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:16px}
-.grid video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#222}
-.com{padding:13px 0;border-bottom:1px solid #ffffff18}
-.com b{color:#c9a7ff}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:99;background:#1d0b3d;border:1px solid #8b3dff;padding:11px 18px;border-radius:24px;display:none;font-weight:700}
-</style></head><body><header class="top">
-<div class="logo">blink<b>⚡</b></div>
-<div class="tabs"><span>Suivis</span><span class="on">Pour toi</span></div>
-<button onclick="toast('Recherche bientôt')" style="font-size:24px">⌕</button>
-</header>
-<main id="feed"></main><nav class="nav">
+.heart{position:absolute;z-index:6;font-size:110px;color:#ff2e63;transform:translate(-50%,-50%) scale(0);pointer-events:none;transition:.25s;text-shadow:0 4px 20px #0008}
+.prog{position:absolute;left:0;bottom:64px;height:3px;background:#ff2e63;z-index:6;width:0}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:64px;background:#000;border-top:1px solid #ffffff22;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;opacity:.85;width:62px}
+.nav button span{font-size:23px;line-height:1}.nav .on{opacity:1;font-weight:800}
+.create{position:relative;width:46px;height:32px!important;border-radius:9px;background:#7b2ff7;font-size:25px!important;font-weight:900;display:grid;place-items:center;box-shadow:5px 0 0 #ffe600,-5px 0 0 #00e5ff}
+.page{position:fixed;inset:0;z-index:30;background:#05020c;overflow-y:auto;padding:22px 16px 90px;display:none}.page.open{display:block}
+.page h2{font-size:26px;margin-bottom:18px}.close{float:right;font-size:28px}
+input,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1px solid #7b2ff766;background:#170b2e;color:#fff;font-size:16px}
+.big{width:100%;padding:16px;border-radius:14px;background:#7b2ff7;font-weight:900;font-size:16px;margin-top:12px}.ghost{background:#ffffff18}
+.phead{text-align:center}.phead img{width:105px;height:105px;border-radius:50%;border:3px solid #7b2ff7;object-fit:cover}
+.stats{display:flex;justify-content:center;gap:34px;margin:18px 0;text-align:center}.stats b{font-size:19px;display:block}.stats small{opacity:.65}
+.coin{margin:18px 0;padding:18px;border-radius:16px;background:linear-gradient(120deg,#3a2500,#171006);border:1px solid #ffe600;color:#ffe600;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:16px}.grid div{position:relative}.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.grid small{position:absolute;left:6px;bottom:6px;font-weight:800;text-shadow:0 1px 4px #000}
+.com{display:flex;gap:10px;padding:13px 0}.com img{width:38px;height:38px;border-radius:50%}.com b{font-size:13.5px}.com p{font-size:14.5px;margin-top:2px}
+.combar{position:fixed;left:0;right:0;bottom:0;background:#0b0616;padding:10px;display:flex;gap:8px}.combar input{margin:0}.combar button{background:#7b2ff7;border-radius:14px;padding:0 18px;font-weight:900}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:99;background:#1d0b3d;border:1px solid #7b2ff7;padding:11px 18px;border-radius:24px;display:none;font-weight:700;white-space:nowrap}
+</style></head><body>
+<header class="top"><div class="logo">blink<b>⚡</b></div><div class="tabs"><span>Suivis</span><span class="on">Pour toi</span></div><button onclick="toast('Recherche bientôt')" style="font-size:27px">⌕</button></header>
+<main id="feed"></main>
+<nav class="nav">
 <button class="on" onclick="go('home',this)"><span>⌂</span>Accueil</button>
-<button onclick="toast('Flash bientôt')"><span>⚡</span>Flash</button>
-<button onclick="go('create',this)"><span class="create">⚡</span></button>
-<button onclick="toast('Messages bientôt')"><span>✉</span>Messages</button>
+<button onclick="toast('Découvrir bientôt')"><span>◎</span>Découvrir</button>
+<button onclick="go('create',this)"><span class="create">+</span></button>
+<button onclick="toast('Messages bientôt')"><span>▭</span>Messages</button>
 <button onclick="go('profile',this)"><span>◉</span>Profil</button>
-</nav>
-<div id="toast"></div><section class="page" id="authPage">
-<button class="close" onclick="closePages()">×</button>
-<h2>Bienvenue sur Blink</h2>
-<input id="aName" placeholder="Nom d'utilisateur">
-<input id="aPass" type="password" placeholder="Mot de passe">
-<button class="big" onclick="auth()">Créer mon compte / Se connecter</button>
-<button class="big ghost" onclick="logout()">Se déconnecter</button>
-<p style="opacity:.65;margin-top:14px">Ton compte est sauvegardé sur ce téléphone.</p>
-</section><section class="page" id="profilePage">
-<button class="close" onclick="closePages()">×</button>
-<div class="phead">
-<img src="https://i.pravatar.cc/200?img=12">
-<h2 id="pName" style="margin:10px 0 2px">@hollychrist</h2>
-<div>Goma, RDC</div>
-<div class="stats">
-<div><b>128</b><small>Suivis</small></div>
-<div><b>2,4M</b><small>Abonnés</small></div>
-<div><b id="pLikes">48M</b><small>J'aime</small></div>
-</div>
-</div><div class="coin">Solde Blink Coins : <span id="coins">12450</span>
-<button class="big" onclick="addCoins()">Recharger 1000 coins</button></div>
-<button class="big" onclick="openPage('authPage')">Mon compte</button>
-<button class="big ghost" onclick="openPage('createPage')">Publier une vidéo</button>
-<div class="grid" id="myGrid"></div>
-</section><section class="page" id="createPage">
-<button class="close" onclick="closePages()">×</button>
-<h2>Publier sur Blink</h2>
-<input id="upFile" type="file" accept="video/*">
-<textarea id="upDesc" placeholder="Description et hashtags"></textarea>
-<input id="upSong" placeholder="Nom du son">
-<button class="big" onclick="publish()">Publier maintenant</button>
-</section>
-
-<section class="page" id="comPage">
-<button class="close" onclick="closePages()">×</button>
-<h2>Commentaires</h2>
-<div id="comList"></div>
-<input id="comText" placeholder="Écris un commentaire">
-<button class="big" onclick="sendCom()">Envoyer</button>
-</section><script>
+</nav><div id="toast"></div>
+<section class="page" id="authPage"><button class="close" onclick="closePages()">×</button><h2>Bienvenue sur Blink</h2>
+<input id="aName" placeholder="Nom d'utilisateur"><input id="aPass" type="password" placeholder="Mot de passe">
+<button class="big" onclick="auth()">Créer mon compte / Se connecter</button><button class="big ghost" onclick="logout()">Se déconnecter</button></section>
+<section class="page" id="profilePage"><button class="close" onclick="closePages()">×</button>
+<div class="phead"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=80">
+<h2 id="pName" style="margin:10px 0 2px">@hollychrist</h2><div style="opacity:.75">Goma, RDC · Créateur Blink</div>
+<div class="stats"><div><b>128</b><small>Suivis</small></div><div><b>2,4M</b><small>Abonnés</small></div><div><b>48M</b><small>J'aime</small></div></div></div>
+<div class="coin">Solde Blink Coins : <span id="coins">12450</span><button class="big" onclick="addCoins()">Recharger 1000 coins</button></div>
+<button class="big" onclick="openPage('authPage')">Mon compte</button><button class="big ghost" onclick="openPage('createPage')">Publier une vidéo</button>
+<div class="grid" id="myGrid"></div></section>
+<section class="page" id="createPage"><button class="close" onclick="closePages()">×</button><h2>Publier sur Blink</h2>
+<input id="upFile" type="file" accept="video/*"><textarea id="upDesc" placeholder="Description et hashtags"></textarea>
+<input id="upSong" placeholder="Nom du son"><button class="big" onclick="publish()">Publier maintenant</button></section>
+<section class="page" id="comPage"><button class="close" onclick="closePages()">×</button><h2>Commentaires</h2><div id="comList"></div>
+<div class="combar"><input id="comText" placeholder="Ajouter un commentaire"><button onclick="sendCom()">Envoyer</button></div></section>
+<script>
 const $=s=>document.querySelector(s);
 const db={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
-let user=db.get('blinkUser',null),coins=db.get('blinkCoins',12450),liked=db.get('blinkLiked',{}),comments=db.get('blinkComments',{}),cur=0;
+let user=db.get('blinkUser',null),coins=db.get('blinkCoins',12450);if(coins<100)coins=12450;
+let liked=db.get('blinkLiked',{}),saved=db.get('blinkSaved',{}),comments=db.get('blinkComments',{}),cur=0;
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+'M':n>=1e3?Math.round(n/1e3)+'K':n;
-function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}let V=[
-{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',u:'@hollychrist',d:'Goma la nuit, on ne dort pas',t:'#Goma #Blink #RDC',s:'Son original - Hollychrist',l:2400000,c:18200},
-{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',u:'@blink.goma',d:'Le lac Kivu comme tu ne l as jamais vu',t:'#LacKivu #Virunga',s:'Afrobeat Goma Mix',l:856000,c:3204},
-{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',u:'@createur.rdc',d:'Challenge du jour, a toi de jouer',t:'#Challenge #Danse',s:'Trend Blink Officiel',l:1200000,c:5400}
-];function render(){
-$('#feed').innerHTML='';
-V.forEach((x,i)=>{
-let s=document.createElement('section');s.className='vid';
-s.innerHTML=`<video src="${x.v}" loop playsinline ${i?'':'autoplay muted'}></video><div class="tap"></div><div class="heart">♥</div>
-<div class="acts">
-<div class="ava"><img src="https://i.pravatar.cc/100?img=${i+12}"><span class="plus">+</span></div>
+function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const IMG=['photo-1531123897727-8f129e1688ce','photo-1507003211169-0a1dd7228f2d','photo-1531384441138-2736e62e0919'];
+let V=[
+{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',u:'@hollychrist',d:'La vibe de Goma est incomparable',t:'#Goma #RDC #Blink #Danse',s:'Afrobeat Mix - DJ Blink',l:128000,c:3204,f:12000,sh:8451},
+{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',u:'@blink.goma',d:'Le lac Kivu comme tu ne l\'as jamais vu',t:'#LacKivu #Virunga #Blink',s:'Son original - blink.goma',l:856000,c:5410,f:23000,sh:9100},
+{v:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',u:'@createur.rdc',d:'Challenge du jour, à toi de jouer',t:'#Challenge #Danse #RDC',s:'Trend Blink Officiel',l:1200000,c:8930,f:41000,sh:15200}];
+function render(){let y=$('#feed').scrollTop;$('#feed').innerHTML='';
+V.forEach((x,i)=>{let s=document.createElement('section');s.className='vid';
+s.innerHTML=`<video src="${x.v}" poster="https://images.unsplash.com/${IMG[i%3]}?w=720&q=70" preload="metadata" loop playsinline muted></video><div class="tap"></div><div class="heart">♥</div><div class="prog"></div>
+<div class="acts"><div class="ava"><img src="https://images.unsplash.com/${IMG[i%3]}?w=150&q=70"><span class="plus">+</span></div>
 <button class="like ${liked[i]?'liked':''}"><span class="ic">♥</span><span>${fmt(x.l+(liked[i]?1:0))}</span></button>
-<button class="comBtn"><span class="ic">◯</span><span>${fmt(x.c+(comments[i]?.length||0))}</span></button>
-<button class="coinBtn"><span class="ic" style="color:#ffe600">⚡</span><span>Coin</span></button>
-<button class="shr"><span class="ic">↗</span><span>Partager</span></button>
-</div>
-<div class="info"><span class="badge">Tendance a Goma</span><h3>${x.u}</h3><p>${x.d} <span class="tags">${x.t}</span></p><span class="song">♪ ${x.s}</span></div>`;
-$('#feed').appendChild(s);bind(s,x,i);
-});observe();
-}function bind(s,x,i){
-let v=s.querySelector('video'),tap=s.querySelector('.tap'),last=0;
-tap.onclick=e=>{
-let now=Date.now();
-if(now-last<300){like(i,s);let h=s.querySelector('.heart');h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>h.style.transform='translate(-50%,-50%) scale(0)',450)}
-else v.paused?v.play():v.pause();
-last=now;
-};
-s.querySelector('.like').onclick=()=>like(i,s);
+<button class="comBtn"><span class="ic">💬</span><span>${fmt(x.c+(comments[i]?.length||0))}</span></button>
+<button class="fav ${saved[i]?'liked':''}"><span class="ic">🔖</span><span>${fmt(x.f+(saved[i]?1:0))}</span></button>
+<button class="shr"><span class="ic">↗</span><span>${fmt(x.sh)}</span></button>
+<div class="disc">⚡</div></div>
+<div class="info"><h3>${x.u} <span class="verif">✓</span></h3><p>${x.d} <span class="tags">${x.t}</span></p><div class="song">♪ <span>${x.s}</span></div></div>`;
+$('#feed').appendChild(s);bind(s,x,i)});observe();$('#feed').scrollTop=y}
+function bind(s,x,i){let v=s.querySelector('video'),last=0;
+v.ontimeupdate=()=>{if(v.duration)s.querySelector('.prog').style.width=(v.currentTime/v.duration*100)+'%'};
+s.querySelector('.tap').onclick=e=>{let n=Date.now();
+if(n-last<300){if(!liked[i]){liked[i]=true;db.set('blinkLiked',liked);render()}let h=s.querySelector('.heart');h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>h.style.transform='translate(-50%,-50%) scale(0)',450)}
+else v.paused?v.play():v.pause();last=n};
+s.querySelector('.like').onclick=()=>{liked[i]=!liked[i];db.set('blinkLiked',liked);render()};
+s.querySelector('.fav').onclick=()=>{saved[i]=!saved[i];db.set('blinkSaved',saved);render();toast(saved[i]?'Ajouté aux favoris':'Retiré des favoris')};
 s.querySelector('.comBtn').onclick=()=>openCom(i);
-s.querySelector('.coinBtn').onclick=()=>giveCoin(x);
-s.querySelector('.shr').onclick=async()=>{let d={title:'Blink',text:x.d,url:location.href};navigator.share?navigator.share(d):(await navigator.clipboard.writeText(location.href),toast('Lien copié'))};
-s.querySelector('.ava').onclick=()=>toast('Abonnement ajouté');
-}
-function like(i,s){liked[i]=!liked[i];db.set('blinkLiked',liked);renderKeep(i)}
-function renderKeep(i){let y=$('#feed').scrollTop;render();$('#feed').scrollTop=y}
-function observe(){let o=new IntersectionObserver(es=>es.forEach(e=>{let v=e.target.querySelector('video');if(e.isIntersecting){v.muted=false;v.play().catch(()=>{v.muted=true;v.play()})}else v.pause()}),{threshold:.65});document.querySelectorAll('.vid').forEach(x=>o.observe(x))}function closePages(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'))}
+s.querySelector('.shr').onclick=async()=>{navigator.share?navigator.share({title:'Blink',text:x.d,url:location.href}):(await navigator.clipboard.writeText(location.href),toast('Lien copié'))};
+s.querySelector('.ava').onclick=e=>{e.currentTarget.querySelector('.plus').textContent='✓';toast('Abonnement ajouté')}}
+function observe(){let o=new IntersectionObserver(es=>es.forEach(e=>{let v=e.target.querySelector('video');e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.65});document.querySelectorAll('.vid').forEach(x=>o.observe(x))}
+function closePages(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'))}
 function openPage(id){closePages();$('#'+id).classList.add('open');sync()}
 function go(p,b){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');closePages();if(p=='profile')openPage('profilePage');if(p=='create')openPage('createPage')}
-function sync(){$('#coins').textContent=coins.toLocaleString('fr');$('#pName').textContent='@'+(user?.name||'hollychrist');$('#myGrid').innerHTML=V.map(x=>`<video src="${x.v}" muted playsinline></video>`).join('')}
-function auth(){let n=$('#aName').value.trim(),p=$('#aPass').value;if(!n||p.length<4)return toast('Nom et mot de passe de 4 caractères minimum');let users=db.get('blinkUsers',{});if(users[n]&&users[n]!=p)return toast('Mot de passe incorrect');users[n]=p;db.set('blinkUsers',users);user={name:n};db.set('blinkUser',user);sync();toast('Bienvenue @'+n);closePages()}
+function sync(){$('#coins').textContent=coins;$('#pName').textContent='@'+(user?.name||'hollychrist');
+$('#myGrid').innerHTML=V.map((x,i)=>`<div><img src="https://images.unsplash.com/${IMG[i%3]}?w=300&q=60"><small>▷ ${fmt(x.l)}</small></div>`).join('')}
+function auth(){let n=$('#aName').value.trim(),p=$('#aPass').value;if(!n||p.length<4)return toast('Nom et mot de passe de 4 caractères minimum');
+let users=db.get('blinkUsers',{});if(users[n]&&users[n]!=p)return toast('Mot de passe incorrect');
+users[n]=p;db.set('blinkUsers',users);user={name:n};db.set('blinkUser',user);sync();toast('Bienvenue @'+n);closePages()}
 function logout(){user=null;localStorage.removeItem('blinkUser');sync();toast('Déconnecté')}
 function addCoins(){coins+=1000;db.set('blinkCoins',coins);sync();toast('1000 Blink Coins ajoutés')}
-function giveCoin(x){if(coins<10)return toast('Solde insuffisant');coins-=10;db.set('blinkCoins',coins);sync();toast('10 coins envoyés a '+x.u)}function closePages(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'))}
-function openPage(id){closePages();$('#'+id).classList.add('open');sync()}
-function go(p,b){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');closePages();if(p=='profile')openPage('profilePage');if(p=='create')openPage('createPage')}
-function sync(){$('#coins').textContent=coins.toLocaleString('fr');$('#pName').textContent='@'+(user?.name||'hollychrist');$('#myGrid').innerHTML=V.map(x=>`<video src="${x.v}" muted playsinline></video>`).join('')}
-function auth(){let n=$('#aName').value.trim(),p=$('#aPass').value;if(!n||p.length<4)return toast('Nom et mot de passe de 4 caractères minimum');let users=db.get('blinkUsers',{});if(users[n]&&users[n]!=p)return toast('Mot de passe incorrect');users[n]=p;db.set('blinkUsers',users);user={name:n};db.set('blinkUser',user);sync();toast('Bienvenue @'+n);closePages()}
-function logout(){user=null;localStorage.removeItem('blinkUser');sync();toast('Déconnecté')}
-function addCoins(){coins+=1000;db.set('blinkCoins',coins);sync();toast('1000 Blink Coins ajoutés')}
-function giveCoin(x){if(coins<10)return toast('Solde insuffisant');coins-=10;db.set('blinkCoins',coins);sync();toast('10 coins envoyés a '+x.u)}function openCom(i){cur=i;openPage('comPage');let list=comments[i]||[];$('#comList').innerHTML=list.length?list.map(c=>`<div class="com"><b>@${c.u}</b><br>${c.t}</div>`).join(''):'<p style="opacity:.65">Aucun commentaire. Sois le premier.</p>'}
-function sendCom(){let t=$('#comText').value.trim();if(!t)return;comments[cur]=comments[cur]||[];comments[cur].push({u:user?.name||'invite',t});db.set('blinkComments',comments);$('#comText').value='';openCom(cur);renderKeep(cur)}
-function publish(){let f=$('#upFile').files[0];if(!f)return toast('Choisis une vidéo');let url=URL.createObjectURL(f);V.unshift({v:url,u:'@'+(user?.name||'hollychrist'),d:$('#upDesc').value||'Nouvelle vidéo Blink',t:'#Blink',s:$('#upSong').value||'Son original',l:0,c:0});closePages();render();$('#feed').scrollTop=0;toast('Vidéo publiée')}
+function openCom(i){cur=i;openPage('comPage');let base=[{u:'goma.boy',t:'Goma représente fort'},{u:'amina.rdc',t:'Cette vibe est incroyable'},{u:'kevin.blink',t:'On veut la suite'}];
+let list=base.concat(comments[i]||[]);
+$('#comList').innerHTML=list.map((c,j)=>`<div class="com"><img src="https://images.unsplash.com/${IMG[j%3]}?w=100&q=60"><div><b>@${c.u}</b><p>${c.t}</p></div></div>`).join('')}
+function sendCom(){let t=$('#comText').value.trim();if(!t)return;comments[cur]=comments[cur]||[];comments[cur].push({u:user?.name||'invite',t});db.set('blinkComments',comments);$('#comText').value='';openCom(cur);render()}
+function publish(){let f=$('#upFile').files[0];if(!f)return toast('Choisis une vidéo');
+V.unshift({v:URL.createObjectURL(f),u:'@'+(user?.name||'hollychrist'),d:$('#upDesc').value||'Nouvelle vidéo Blink',t:'#Blink',s:$('#upSong').value||'Son original',l:0,c:0,f:0,sh:0});
+IMG.unshift(IMG[0]);closePages();render();$('#feed').scrollTop=0;toast('Vidéo publiée')}
 render();sync();
 </script></body></html>
